@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox to Luau Converter</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1e1e24; color: #fff; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .upload-container { border: 3px dashed #44475a; padding: 30px; text-align: center; margin: 20px 0; border-radius: 8px; background: #282a36; cursor: pointer; }
+        .upload-container:hover { border-color: #ff79c6; }
+        textarea { width: 100%; height: 300px; background: #282a36; color: #50fa7b; border: 1px solid #44475a; padding: 15px; font-family: 'Courier New', Courier, monospace; border-radius: 5px; box-sizing: border-box; resize: vertical; }
+        button { background: #bd93f9; color: #fff; border: none; padding: 12px 24px; cursor: pointer; border-radius: 5px; font-size: 16px; font-weight: bold; width: 100%; margin-bottom: 20px; }
+        button:hover { background: #ff79c6; }
+    </style>
+</head>
+<body>
+
+    <h1>Roblox to Luau Converter</h1>
+    <p>Upload a text-based Roblox model configuration file (.rbxmx) to extract instance data into an executable Luau script.</p>
+
+    <div class="upload-container" onclick="document.getElementById('fileInput').click()">
+        <p id="uploadText">Drag & Drop or Click to Upload (.rbxmx / .txt)</p>
+        <input type="file" id="fileInput" accept=".rbxmx,.txt" style="display:none;">
+    </div>
+    
+    <button onclick="convertRobloxFile()">Convert to Luau</button>
+    
+    <h3>Generated Luau Script:</h3>
+    <textarea id="outputScript" readonly placeholder="Your Luau code will output here..."></textarea>
+
+    <script src="converter.js"></script>
+</body>
+</html>
